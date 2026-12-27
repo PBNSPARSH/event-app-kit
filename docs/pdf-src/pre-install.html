@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Event App Kit · Pre-installation guide</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 "DejaVu Sans",Arial,sans-serif;color:#1d1b26;margin:0}
+h1{font-size:26pt;line-height:1.15;margin:0 0 6px;color:#2a1446}
+h2{font-size:15pt;margin:20px 0 8px;color:#2a1446;border-bottom:2px solid #e8c547;padding-bottom:4px;break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 4px;color:#2a1446;break-after:avoid}
+p{margin:0 0 7px}
+.cover{background:linear-gradient(160deg,#4a1d6b,#22093a);color:#fff;border-radius:14px;padding:30px 28px;margin-bottom:16px}
+.cover h1{color:#fff}.cover .k{color:#f0cf5a;letter-spacing:.18em;font-size:9pt;font-weight:700;margin-bottom:10px}
+.cover p{color:#f3e6ff;font-size:11.5pt;max-width:150mm}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.8pt;break-inside:avoid}
+th,td{border:1px solid #ddd6e8;padding:6px 7px;text-align:left;vertical-align:top}
+th{background:#f4effa;color:#2a1446}
+td.c{width:22px;text-align:center;font-size:13pt;color:#8a7aa5}
+.box{border:1.5px solid #e8c547;background:#fffaea;border-radius:10px;padding:10px 13px;margin:9px 0;break-inside:avoid}
+.warn{border-color:#d9534f;background:#fff3f2}
+.prompt{font-family:"DejaVu Sans Mono",monospace;font-size:9.4pt;background:#1f1830;color:#fbeec0;border-radius:8px;padding:10px 12px;margin:6px 0;white-space:pre-wrap}
+ol,ul{margin:4px 0 8px;padding-left:20px}li{margin:2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;break-inside:avoid}
+.step{display:grid;grid-template-columns:30px 1fr;gap:8px;margin:7px 0;break-inside:avoid}
+.n{width:26px;height:26px;border-radius:50%;background:#2a1446;color:#f0cf5a;display:grid;place-items:center;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:9pt;margin:6px 0}
+.flow span{background:#f4effa;border:1px solid #d8cdea;border-radius:6px;padding:3px 7px}.flow b{color:#a58a1c}
+.pb{break-before:page}
+.small{font-size:9pt;color:#5d5670}
+</style></head><body>
+
+<div class="cover">
+  <div class="k">EVENT APP KIT</div>
+  <h1>Pre-installation guide</h1>
+  <p>Everything to prepare <b>before</b> installing your family event app, and how to start the installation. Once an AI assistant (Claude or another) is connected, it takes over the technical steps.</p>
+</div>
+
+<h2>1 · What this app does</h2>
+<p>A website for one event of a group with several chapters: families register on their phone, the team manages buses, performances and tasks, the desk checks families in by scanning a QR pass, the stage screen shows the program and results, and WhatsApp messages go out automatically (optional). After installation a <b>setup wizard</b> asks for your event details, chapters, member list, leaders and logos. Nothing from any earlier event is inside.</p>
+<div class="flow"><span>Prepare (this guide)</span><b>→</b><span>Make 3 accounts</span><b>→</b><span>Install (AI or manual)</span><b>→</b><span>Setup wizard</span><b>→</b><span>Share the link</span></div>
+
+<h2>2 · Make these accounts (free)</h2>
+<table>
+<tr><th></th><th>Account</th><th>Where</th><th>Why</th></tr>
+<tr><td class="c">☐</td><td><b>A shared email address</b></td><td>Gmail or your organisation</td><td>Owns all accounts, so the next team can take over</td></tr>
+<tr><td class="c">☐</td><td><b>GitHub</b></td><td>github.com › Sign up</td><td>Keeps the app's code</td></tr>
+<tr><td class="c">☐</td><td><b>Cloudflare</b> (Free plan)</td><td>dash.cloudflare.com › Sign up</td><td>Runs the website, database and the timer</td></tr>
+<tr><td class="c">☐</td><td><b>AI assistant</b> (recommended)</td><td>claude.ai (Claude Code) or another AI coding assistant</td><td>Does the installation for you</td></tr>
+<tr><td class="c">☐</td><td>WhatsApp Business API (optional)</td><td>Meta Cloud API, AiSensy, Onbbits, or another official provider</td><td>Automatic messages. Start 2 weeks early: approval takes time.</td></tr>
+</table>
+
+<h2>3 · Collect this information</h2>
+<table>
+<tr><th></th><th>Information</th><th>Example</th></tr>
+<tr><td class="c">☐</td><td>Event name, short name, organisation, zone/region</td><td>Family Meet 2027 · ABC · Zone-3</td></tr>
+<tr><td class="c">☐</td><td>Date, reporting time, time zone</td><td>20 March 2027 · 4:00 PM · India</td></tr>
+<tr><td class="c">☐</td><td>Venue, city, state, Google Maps link, latitude/longitude</td><td>City Hall · Pune · 18.52, 73.85</td></tr>
+<tr><td class="c">☐</td><td>Chapters: short code + city</td><td>RUBY – Pune · PEARL – Mumbai</td></tr>
+<tr><td class="c">☐</td><td><b>Member list (Excel)</b>: Chapter, Member name, Mobile, Designation</td><td>use <i>templates/members-template.csv</i></td></tr>
+<tr><td class="c">☐</td><td>Outside members and leaders: name, mobile, from where, designation</td><td><i>templates/outside-people-template.csv</i></td></tr>
+<tr><td class="c">☐</td><td>Designations (LT President, President, VP, Secretary, LVH, CC, CA, ZA ...) and who does which job in the app</td><td>Desk, bus head, performance coordinator ...</td></tr>
+<tr><td class="c">☐</td><td>Two names + titles printed on certificates</td><td>Zone admin · ZA</td></tr>
+<tr><td class="c">☐</td><td>Logos (PNG, transparent), a wide top picture, venue map (optional)</td><td></td></tr>
+<tr><td class="c">☐</td><td>A <b>team PIN</b> of 6+ digits (you will type it only into Cloudflare)</td><td></td></tr>
+</table>
+
+<div class="box warn"><b>Safety rules.</b> Never type a PIN, password, API key or token into an AI chat, WhatsApp group or email. Secrets are typed only into Cloudflare or your WhatsApp provider's own page. Member mobile numbers stay on the server: do not forward contact lists in groups. Use only the official WhatsApp Business API.</div>
+
+<h2 class="pb">4 · Start the installation</h2>
+<h3>Way A · Let your AI assistant do it (recommended)</h3>
+<div class="step"><div class="n">1</div><div>Unzip the kit. Open your AI assistant with the kit folder. With Claude: open <b>Claude Code</b> (claude.ai/code, the Claude desktop app, or the terminal), and give it the folder (upload it to a new private GitHub repository, or open the folder on your computer).</div></div>
+<div class="step"><div class="n">2</div><div>Paste this message:</div></div>
+<div class="prompt">Please install this event app for me. Read AI-GUIDE.md first and follow it step by step. Ask me before each step that needs my account or a decision, and never ask me to paste a PIN or secret in the chat.</div>
+<div class="step"><div class="n">3</div><div>The assistant will ask you to <b>sign in</b> to GitHub and Cloudflare in your browser and to <b>approve</b> a few things. It creates the database, puts the IDs in place and deploys the site.</div></div>
+<div class="step"><div class="n">4</div><div>When it asks for the team PIN, add it <b>yourself</b> in Cloudflare (it shows where), or type it into the terminal prompt it opens, never into the chat.</div></div>
+<div class="step"><div class="n">5</div><div>Open the web address it gives you. The <b>setup wizard</b> starts. Do the 10 steps yourself (about 20 minutes).</div></div>
+<div class="box"><b>Using another AI?</b> Any assistant that can read files and run commands works (for example Codex, Gemini CLI, Cursor, GitHub Copilot agent). The same message works; the kit also has an <i>AGENTS.md</i> file for them.</div>
+
+<h3>Way B · Install by hand (no AI, no coding, ~1 hour)</h3>
+<ol>
+<li><b>GitHub:</b> New repository (Private) › <i>uploading an existing file</i> › drag in everything inside the kit's <i>app</i> folder › Commit.</li>
+<li><b>Cloudflare › Storage &amp; databases › D1</b> › Create database <i>event-app-db</i>; copy its Database ID. <b>KV</b> › Create namespace <i>REGQ</i>; copy its ID.</li>
+<li><b>GitHub › wrangler.toml › Edit:</b> paste the two IDs over the FILL-IN texts (delete the R2 lines if you do not need family videos) › Commit.</li>
+<li><b>Cloudflare › Workers &amp; Pages › Create › Import a repository</b> › pick it › Build command <i>python3 build.py</i> › Deploy command <i>npx wrangler deploy</i> › Deploy.</li>
+<li><b>Settings › Variables and Secrets › Add › Secret</b> <i>TEAM_PIN</i> = your PIN › then <b>Deployments › Retry deployment</b>.</li>
+<li>Open your <i>workers.dev</i> address: the setup wizard starts.</li>
+</ol>
+<p class="small">The full version with every click is in <i>docs/2-Install-Step-by-Step.md</i>.</p>
+
+<h2 class="pb">5 · The setup wizard (after installation)</h2>
+<div class="two"><div><ol>
+<li><b>Owner login</b>: your name, mobile, team PIN</li>
+<li><b>Event details</b>: name, date, venue, time zone</li>
+<li><b>Chapters</b> and their cities</li>
+<li><b>Member list</b> upload</li>
+<li><b>Outside members &amp; leaders</b></li></ol></div><div><ol start="6">
+<li><b>Designations &amp; team logins</b> (roles)</li>
+<li><b>Special rights</b> (optional)</li>
+<li><b>Colours &amp; logos</b></li>
+<li><b>WhatsApp</b> choice (can wait)</li>
+<li><b>Finish</b>: the home page opens for members</li></ol></div></div>
+
+<h2>6 · Where to read next</h2>
+<table>
+<tr><th>You are</th><th>Read</th></tr>
+<tr><td>The person installing</td><td>START-HERE.md · docs/1 to 8</td></tr>
+<tr><td>A member</td><td>manuals/1 Member registration and login</td></tr>
+<tr><td>Team / coordinator</td><td>manuals/2 Team login · 4 Bus · 5 Performances · 6 Media</td></tr>
+<tr><td>Registration desk</td><td>manuals/3 Desk check-in scanning</td></tr>
+<tr><td>Admin / owner</td><td>manuals/7 Admin · manuals/8 Process flows</td></tr>
+<tr><td>Your AI assistant</td><td>AI-GUIDE.md</td></tr>
+</table>
+<div class="box"><b>Stuck?</b> Open your AI assistant with the kit and describe what you clicked and the exact message on screen. It reads <i>AI-GUIDE.md</i> and <i>docs/7-Troubleshooting.md</i> and helps you fix it.</div>
+</body></html>

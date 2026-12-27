@@ -1,0 +1,30 @@
+{
+ "name": "⟦ORG⟧ ⟦EV⟧ · ⟦ZONE⟧",
+ "short_name": "⟦EV⟧",
+ "description": "⟦ORG⟧ ⟦ZONE⟧ ⟦EV⟧ family event · ⟦D:2026-12-26:W, d M Y⟧ · ⟦VENUE⟧, ⟦CITY⟧",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#140208",
+ "theme_color": "#12020A",
+ "icons": [
+  {
+   "src": "/b/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/b/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/b/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

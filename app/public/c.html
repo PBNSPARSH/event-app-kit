@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate of Appreciation · ⟦ORG⟧ ⟦EV⟧</title><meta name="robots" content="noindex">
+<link rel="icon" href="/b/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#6C1020,#2a0409 70%);color:#FFD9A6;font-family:Montserrat,system-ui,sans-serif;text-align:center}
+main{max-width:620px;margin:0 auto;padding:22px 16px 40px}
+h1{font-family:"Playfair Display",serif;color:#ECC73F;font-size:26px;margin:6px 0 4px}
+p{margin:6px 0;line-height:1.45}
+canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);margin:16px 0 14px;background:#4A0915}
+button{width:100%;min-height:52px;border:0;border-radius:12px;background:linear-gradient(90deg,#DCAA2C,#F9E356,#DCAA2C);color:#3A0610;font:700 17px Montserrat,sans-serif;cursor:pointer}
+.mut{color:rgba(255,217,166,.75);font-size:14px}.err{color:#ffb4b4}
+</style></head><body><main>
+<h1>Thank you for ⟦EV⟧ 🙏</h1>
+<p class="mut" id="msg">Your certificate is loading…</p>
+<canvas id="c" width="1240" height="1754" hidden></canvas>
+<button type="button" id="sv" hidden>⬇️ Save my certificate</button>
+<p class="mut" id="tip" hidden>If saving does not work here, press and hold the certificate, or take a screenshot.</p>
+</main>
+<script>(()=>{
+const $=s=>document.querySelector(s);
+const img=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
+
+async function draw(c,d){const W=1240,H=1754,x=c.getContext('2d');
+  const [bg,pb,lg]=await Promise.all(['/b/story-bg.jpg','/b/org-logo.png','/b/event-logo.png'].map(img));
+  try{await Promise.all([document.fonts.load('700 60px "Playfair Display"'),document.fonts.load('italic 400 40px "Playfair Display"'),document.fonts.load('600 30px Montserrat'),document.fonts.load('500 30px Montserrat'),document.fonts.load('700 30px Montserrat')])}catch{}
+  if(bg){const k=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*k)/2,(H-bg.height*k)/2,bg.width*k,bg.height*k)}else{x.fillStyle='#4A0915';x.fillRect(0,0,W,H)}
+  const v=x.createRadialGradient(W/2,H*.52,H*.25,W/2,H/2,H*.75);v.addColorStop(0,'rgba(18,2,10,0)');v.addColorStop(1,'rgba(18,2,10,.5)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  const gold=(a,b)=>{const g=x.createLinearGradient(a,0,b,0);[[0,'#B8801A'],[.15,'#DCAA2C'],[.35,'#ECC73F'],[.5,'#F9E356'],[.65,'#EDC941'],[.85,'#DBA82B'],[1,'#B8801A']].forEach(([o,k])=>g.addColorStop(o,k));return g},G=gold(0,W);
+  x.strokeStyle=G;x.lineWidth=5;x.strokeRect(46,46,W-92,H-92);x.lineWidth=1.6;x.strokeRect(64,64,W-128,H-128);
+  [[64,64],[W-64,64],[64,H-64],[W-64,H-64]].forEach(([cx,cy])=>{x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.fillStyle=G;x.fillRect(-13,-13,26,26);x.fillStyle='#5a0a18';x.fillRect(-6,-6,12,12);x.restore()});
+  const C='#FFD9A6',sp=t=>t.split('').join(String.fromCharCode(8202)),T=(t,y,f,col)=>{x.font=f;x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y)};
+  const fit=(t,font,z,min,max)=>{x.font=font.replace('#',z);while(x.measureText(t).width>max&&z>min){z-=2;x.font=font.replace('#',z)}return z};
+  const ln=(yy,w)=>{const g=x.createLinearGradient(W/2-w,0,W/2+w,0);g.addColorStop(0,'rgba(236,199,63,0)');g.addColorStop(.5,'rgba(236,199,63,.95)');g.addColorStop(1,'rgba(236,199,63,0)');x.fillStyle=g;x.fillRect(W/2-w,yy,w*2,2.5)};
+  const dia=(cx,cy,r)=>{x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.fillStyle=G;x.fillRect(-r,-r,r*2,r*2);x.restore()};
+  if(pb){const w=300,h=pb.height*w/pb.width;x.drawImage(pb,(W-w)/2,150,w,h)}
+  if(lg){const w=660,h=lg.height*w/lg.width;x.drawImage(lg,(W-w)/2,262,w,h)}
+  T(sp('CERTIFICATE OF'),640,'600 30px Montserrat',G);
+  T('Appreciation',730,'700 84px "Playfair Display"',G);
+  T('for outstanding service',806,'italic 400 50px "Playfair Display"',C);
+  ln(850,300);dia(W/2,851,7);
+  T('This certificate is proudly presented to',928,'italic 400 36px "Playfair Display"','rgba(255,217,166,.9)');
+  const nm=String(d.n||'').toUpperCase();fit(nm,'700 #px "Playfair Display"',98,52,W-240);x.fillStyle=C;x.textAlign='center';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillText(nm,W/2,1036);x.shadowBlur=0;
+  ln(1070,420);
+  T('in grateful recognition of your dedication as',1140,'500 32px Montserrat','rgba(255,217,166,.9)');
+  const t=String(d.title||'');fit(t,'700 #px "Playfair Display"',58,34,W-220);x.fillStyle=G;x.textAlign='center';x.fillText(t,W/2,1222);
+  T('in making ⟦ORG⟧ ⟦EV⟧ a grand success',1296,'500 32px Montserrat','rgba(255,217,166,.9)');
+  const pill=sp('TEAM ⟦ORG⟧ ⟦EV_U⟧');x.font='600 26px Montserrat';const pw=x.measureText(pill).width+64;x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.roundRect((W-pw)/2,1328,pw,52,26);x.stroke();T(pill,1363,'600 26px Montserrat',C);
+  T('⟦D:2026-12-26:W, d M Y⟧  ·  ⟦VENUE⟧, ⟦CITY⟧',1450,'500 28px Montserrat','rgba(255,217,166,.88)');
+  const sy=1548;[[290,d.self?'⟦LEAD_U⟧':'⟦SIGN1⟧',d.self?'⟦ORG⟧ ⟦ZONE⟧':'⟦SIGN1T⟧'],[W-290,'⟦SIGN2⟧','⟦SIGN2T⟧']].forEach(([cx,a,b])=>{const g=x.createLinearGradient(cx-170,0,cx+170,0);g.addColorStop(0,'rgba(236,199,63,.2)');g.addColorStop(.5,'rgba(236,199,63,.95)');g.addColorStop(1,'rgba(236,199,63,.2)');x.fillStyle=g;x.fillRect(cx-170,sy,340,2);
+    x.textAlign='center';x.font='700 24px Montserrat';x.fillStyle=C;x.fillText(sp(a),cx,sy+40);x.font='500 22px Montserrat';x.fillStyle='rgba(255,217,166,.75)';x.fillText(b,cx,sy+72)});
+  const sx=W/2,sc=sy+4;x.beginPath();x.arc(sx,sc,78,0,Math.PI*2);x.fillStyle=gold(sx-78,sx+78);x.fill();x.beginPath();x.arc(sx,sc,67,0,Math.PI*2);x.fillStyle='#5a0a18';x.fill();x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.arc(sx,sc,59,0,Math.PI*2);x.stroke();
+  x.textAlign='center';x.fillStyle=G;x.font='700 40px "Playfair Display"';x.fillText('★',sx,sc-6);x.font='700 13px Montserrat';x.fillText(sp('TEAM ⟦EVS_U⟧'),sx,sc+22);x.font='600 14px Montserrat';x.fillText(sp('2027'),sx,sc+44);
+  T(sp('#⟦EVS_U⟧ - ⟦TAG_U⟧'),H-96,'700 24px Montserrat',G)}
+(async()=>{const t=new URLSearchParams(location.search).get('t')||'',m=$('#msg');
+  let d;try{const r=await fetch('/api/ccert?t='+encodeURIComponent(t),{cache:'no-store'}),j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.error&&j.error.message||'The certificate could not be opened.');d=j}catch(e){m.textContent=e.message;m.className='err';return}
+  const c=$('#c');await draw(c,d);const im=new Image();im.alt='Certificate of Appreciation';im.style.cssText='width:100%;height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);margin:16px 0 14px;display:block';im.src=c.toDataURL('image/jpeg',.92);c.after(im);m.textContent=`${d.n} · ${d.title}`;$('#sv').hidden=false;$('#tip').hidden=false;
+  $('#sv').onclick=async()=>{const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.93));if(!b)return;const fn='⟦FILE⟧-appreciation-'+d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg',f=new File([b],fn,{type:'image/jpeg'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'⟦EV⟧ certificate'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}})()
+})();
+</script></body></html>

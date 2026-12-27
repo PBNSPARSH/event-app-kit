@@ -1,0 +1,33 @@
+# Cloudflare settings for the event app (a Worker with its pages and pictures).
+# Fill in the three ids marked FILL-IN (they are not secrets). Secrets such as TEAM_PIN are added in the
+# Cloudflare dashboard, never here. Build command: python3 build.py · Deploy command: npx wrangler deploy
+name = "event-app"                       # your Worker name: it becomes https://event-app.<your-account>.workers.dev
+main = "dist/_worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# every page goes through the app (it fills in your event's words and colours); the fixed files in /a/ do not
+run_worker_first = ["/*", "!/a/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "event-app-db"
+database_id = "FILL-IN-D1-DATABASE-ID"
+
+[[kv_namespaces]]
+binding = "REGQ"
+id = "FILL-IN-KV-NAMESPACE-ID"
+
+# optional: only for the personal family videos. Delete these 3 lines if you do not use them.
+[[r2_buckets]]
+binding = "VIDS"
+bucket_name = "event-app-videos"
+
+# the timer: every minute (WhatsApp sending, reminders, daily jobs)
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
